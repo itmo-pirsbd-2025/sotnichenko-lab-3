@@ -29,6 +29,32 @@ mvn exec:java -Dexec.mainClass="ru.sotnichenko.lab3.benchmark.ThroughputComparis
 mvn test
 ```
 
+Для проверки корректности с помощью Lincheck:
+```shell
+mvn test -Dtest=LincheckTest
+```
+
+## Проверка корректности (Lincheck)
+
+Для проверки корректности многопоточной реализации используется **Lincheck**.
+Lincheck автоматически генерирует сценарии выполнения и проверяет **linearizability** —
+свойство, гарантирующее, что параллельные операции выглядят так, будто выполнялись последовательно.
+
+**Что проверяет:**
+- Linearizability операций enqueue/dequeue
+- Отсутствие потерь данных и дубликатов
+- FIFO порядок извлечения
+
+**Результаты:**
+
+```
+[INFO] Running ru.sotnichenko.lab3.LincheckTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.81 s
+
+lockFreeQueueTest:     PASSED (linearizable)
+synchronizedQueueTest: PASSED (linearizable)
+```
+
 ## Первая реализация (V1)
 
 Первая реализация основана на стандартном `LinkedList` с синхронизацией через `synchronized`.
